@@ -13,3 +13,15 @@ A Next.js + Supabase starter for the workshop "From Screenshot to Website with A
 Without step 2-4 the app still works with built-in demo data (you will see a "Demo data" notice).
 
 Next: put your Stitch screenshots in `docs/design/` and follow `docs/PRD.md`.
+
+## Stuck? See the finished version
+
+The complete store is on the `final` branch:
+
+```bash
+git fetch origin final
+git switch final
+```
+
+Or copy one file from it without switching: `git checkout origin/final -- src/app/cart/page.tsx`
+
