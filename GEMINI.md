@@ -1,0 +1,26 @@
+Also read AGENTS.md (Next.js version notes) before coding.
+
+# Bean & Byte: project rules
+
+A small coffee-shop store ("Bean & Byte"), built from Google Stitch designs.
+
+- Read `docs/PRD.md` and look at the screenshots in `docs/design/` BEFORE building anything.
+- Keep it simple. Build what the PRD says, nothing more.
+
+## Stack
+- Next.js (App Router, `src/`, alias `@/*`), TypeScript, Tailwind CSS v4 (Tailwind classes only, no CSS libraries).
+- Supabase via `@supabase/supabase-js`. No new dependencies without asking.
+- `cacheComponents` is ON: anything uncached (Supabase queries, `params`, `searchParams`) must be inside `<Suspense>`, and data components should call `await connection()` from `next/server` first so products are fresh on every request.
+
+## Folder layout
+- `src/app/`: routes. `src/components/`: UI. `src/lib/`: `supabase.ts`, `products.ts`. `src/data/products.ts`: local fallback products.
+- `supabase/schema.sql`: tables, RLS and seed data (run once in the Supabase SQL Editor).
+
+## Spec
+- Prices are whole Egyptian pounds, shown like "85 EGP" (use `formatPrice`).
+- Env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never put secret keys (service_role) in client code.
+- Tables: `products(id, slug, name, description, price, category, emoji, image_url, created_at)` and `orders(id uuid, customer_name, email, phone, address, items jsonb, total, created_at)`. RLS: anyone can read products and insert orders, nothing else.
+- Routes: `/` hero + product grid, `/products/[slug]`, `/cart`, `/checkout`, `/thank-you?order=<id>`. Header on every page with logo and cart count.
+- Cart lives in the browser (localStorage key `bean-byte-cart`). No payments, no login, no admin, no stock.
+- Product picture: show `image_url` if set, otherwise the emoji large on a soft tinted square.
+- Orders: generate the id with `crypto.randomUUID()` on the client, send it in the insert, and call `.insert()` WITHOUT `.select()` (RLS gives no select on orders).

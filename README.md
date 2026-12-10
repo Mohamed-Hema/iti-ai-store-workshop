@@ -16,3 +16,8 @@ Without Supabase the store works with built-in demo data (a "Demo data" notice i
 
 - Cart: browser `localStorage` key `bean-byte-cart`. No payments, no login, no admin.
 - Orders get a client-generated UUID and are inserted without `.select()` because RLS allows inserts only.
+
+## AI agent files and prompts
+
+- `GEMINI.md` holds the project rules for Google Antigravity (Gemini). `CLAUDE.md` has the same rules for Claude Code. Both point to `AGENTS.md` (Next.js version notes).
+- All copy-paste prompts for the workshop (Stitch screens, build rounds, fix-it prompts, review checklist) are in [`docs/WORKSHOP-PROMPTS.md`](docs/WORKSHOP-PROMPTS.md).
