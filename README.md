@@ -1,15 +1,18 @@
-# Bean & Byte: workshop starter
+# Bean & Byte: finished reference
 
-A Next.js + Supabase starter for the workshop "From Screenshot to Website with AI". It only has a connection-check page; you build the store from your Stitch design.
+This is the **finished reference** version of the workshop project "From Screenshot to Website with AI". The presenter uses it as a fallback; attendees build their own from the `starter` project.
 
-## Setup
+It is a small coffee-shop store: home with product grid and category filter, product page, cart, checkout and a thank-you page. Next.js (App Router, Cache Components) + Tailwind + Supabase.
 
-1. Install packages: `npm install`
-2. Create a free project at [supabase.com](https://supabase.com).
-3. In Supabase open **SQL Editor**, paste the contents of `supabase/schema.sql` and click **Run**.
-4. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key (Project Settings -> API).
-5. Start the app: `npm run dev`, then open http://localhost:3000
+## Run it
 
-Without step 2-4 the app still works with built-in demo data (you will see a "Demo data" notice).
+1. `npm install`
+2. Optional: create a Supabase project, run `supabase/schema.sql` in the SQL Editor, copy `.env.example` to `.env.local` and fill in your URL and publishable key.
+3. `npm run dev` and open http://localhost:3000
 
-Next: put your Stitch screenshots in `docs/design/` and follow `docs/PRD.md`.
+Without Supabase the store works with built-in demo data (a "Demo data" notice is shown) but checkout cannot place orders.
+
+## Notes
+
+- Cart: browser `localStorage` key `bean-byte-cart`. No payments, no login, no admin.
+- Orders get a client-generated UUID and are inserted without `.select()` because RLS allows inserts only.
