@@ -1,6 +1,6 @@
 # Bean & Byte: workshop starter
 
-A Next.js + Supabase starter for the workshop "From Screenshot to Website with AI". It only has a connection-check page; you build the store from your Stitch design.
+A Next.js + Supabase starter for the workshop "From Screenshot to PRD with AI". It only has a connection-check page; you build the store from your Stitch design.
 
 ## Setup
 
