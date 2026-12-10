@@ -25,3 +25,8 @@ git switch final
 
 Or copy one file from it without switching: `git checkout origin/final -- src/app/cart/page.tsx`
 
+
+## AI agent files and prompts
+
+- `GEMINI.md` holds the project rules for Google Antigravity (Gemini). `CLAUDE.md` has the same rules for Claude Code. Both point to `AGENTS.md` (Next.js version notes).
+- All copy-paste prompts for the workshop (Stitch screens, build rounds, fix-it prompts, review checklist) are in [`docs/WORKSHOP-PROMPTS.md`](docs/WORKSHOP-PROMPTS.md).
