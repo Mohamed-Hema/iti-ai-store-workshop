@@ -1,6 +1,6 @@
 # Bean & Byte: finished reference
 
-This is the **finished reference** version of the workshop project "From Screenshot to Website with AI". The presenter uses it as a fallback; attendees build their own from the `starter` project.
+This is the **finished reference** version of the workshop project "From Screenshot to PRD with AI". The presenter uses it as a fallback; attendees build their own from the `starter` project.
 
 It is a small coffee-shop store: home with product grid and category filter, product page, cart, checkout and a thank-you page. Next.js (App Router, Cache Components) + Tailwind + Supabase.
 

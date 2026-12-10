@@ -1,6 +1,6 @@
 # Workshop prompts (Bean & Byte)
 
-Copy-paste prompts for the workshop "From Screenshot to Website with AI". Use the copy button on each code block.
+Copy-paste prompts for the workshop "From Screenshot to PRD with AI". Use the copy button on each code block.
 
 ## How to use with Google Antigravity
 
