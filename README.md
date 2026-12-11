@@ -28,5 +28,17 @@ Or copy one file from it without switching: `git checkout origin/final -- src/ap
 
 ## AI agent files and prompts
 
-- `GEMINI.md` holds the project rules for Google Antigravity (Gemini). `CLAUDE.md` has the same rules for Claude Code. Both point to `AGENTS.md` (Next.js version notes).
-- All copy-paste prompts for the workshop (Stitch screens, build rounds, fix-it prompts, review checklist) are in [`docs/WORKSHOP-PROMPTS.md`](docs/WORKSHOP-PROMPTS.md).
+- `GEMINI.md` holds the project rules for Google Antigravity (Gemini). `CLAUDE.md` has the same rules for Claude Code, and `AGENTS.md` for Codex. Both point to `AGENTS.md` (Next.js version notes).
+- The prompt kit (templates and examples) is in [`docs/prompts/`](docs/prompts/README.md). The old file [`docs/WORKSHOP-PROMPTS.md`](docs/WORKSHOP-PROMPTS.md) now points there.
+
+## Prompt kit
+
+Do not copy our coffee shop. Build **your own store** with the prompt kit in [`docs/prompts/`](docs/prompts/README.md). Each step has a template with blanks (`[[ LIKE THIS ]]`) and a filled example for Bean & Byte.
+
+1. (Optional) Collect 1-3 screenshots of sites you like.
+2. Design your screens in Google Stitch. Export them to `docs/design/`.
+3. Give the screenshots to your AI agent. It writes your PRD from `docs/PRD.template.md`.
+4. Build in rounds A to E with the agent.
+5. Fix problems and review the result.
+
+Agents: Antigravity (Gemini) reads `GEMINI.md`, Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`. Same prompts work in all.
