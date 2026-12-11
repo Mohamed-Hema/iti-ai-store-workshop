@@ -45,13 +45,20 @@ create policy "Anyone can place an order"
   with check (true);
 
 -- 3. Seed products --------------------------------------------------------
-insert into public.products (slug, name, description, price, category, emoji) values
-  ('espresso', 'Espresso', 'A short, strong shot with a thick golden crema.', 45, 'Coffee', '☕'),
-  ('flat-white', 'Flat White', 'Silky steamed milk over a double espresso.', 75, 'Coffee', '🥛'),
-  ('iced-latte', 'Iced Latte', 'Cold milk, ice and espresso. Smooth and refreshing.', 85, 'Coffee', '🧊'),
-  ('spanish-latte', 'Spanish Latte', 'Espresso and milk sweetened with condensed milk.', 95, 'Coffee', '🍯'),
-  ('matcha-latte', 'Matcha Latte', 'Ceremonial-style matcha whisked with warm milk.', 110, 'Tea', '🍵'),
-  ('butter-croissant', 'Butter Croissant', 'Flaky, golden and baked fresh every morning.', 60, 'Bakery', '🥐'),
-  ('chocolate-cookie', 'Chocolate Cookie', 'Soft in the middle, packed with dark chocolate chunks.', 40, 'Bakery', '🍪'),
-  ('house-beans', 'House Beans 250g', 'Our signature medium roast, whole beans, 250g bag.', 320, 'Beans', '🫘')
+insert into public.products (slug, name, description, price, category, emoji, image_url) values
+  ('espresso', 'Espresso', 'A short, strong shot with a thick golden crema.', 45, 'Coffee', '☕', '/images/espresso.webp'),
+  ('flat-white', 'Flat White', 'Silky steamed milk over a double espresso.', 75, 'Coffee', '🥛', '/images/flat-white.webp'),
+  ('iced-latte', 'Iced Latte', 'Cold milk, ice and espresso. Smooth and refreshing.', 85, 'Coffee', '🧊', '/images/iced-latte.webp'),
+  ('spanish-latte', 'Spanish Latte', 'Espresso and milk sweetened with condensed milk.', 95, 'Coffee', '🍯', '/images/spanish-latte.webp'),
+  ('matcha-latte', 'Matcha Latte', 'Ceremonial-style matcha whisked with warm milk.', 110, 'Tea', '🍵', '/images/matcha-latte.webp'),
+  ('butter-croissant', 'Butter Croissant', 'Flaky, golden and baked fresh every morning.', 60, 'Bakery', '🥐', '/images/butter-croissant.webp'),
+  ('chocolate-cookie', 'Chocolate Cookie', 'Soft in the middle, packed with dark chocolate chunks.', 40, 'Bakery', '🍪', '/images/chocolate-cookie.webp'),
+  ('house-beans', 'House Beans 250g', 'Our signature medium roast, whole beans, 250g bag.', 320, 'Beans', '🫘', '/images/house-beans.webp')
 on conflict (slug) do nothing;
+
+-- 4. Product photos --------------------------------------------------------
+-- For databases seeded before the photos existed: fill in empty image_url
+-- values with the local photos in public/images/. Never overwrites your own.
+update public.products set image_url = '/images/' || slug || '.webp'
+where image_url is null
+  and slug in ('espresso','flat-white','iced-latte','spanish-latte','matcha-latte','butter-croissant','chocolate-cookie','house-beans');

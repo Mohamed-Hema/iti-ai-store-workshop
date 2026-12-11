@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Product } from "@/lib/products";
 
 const TINTS: Record<string, string> = {
@@ -7,6 +8,14 @@ const TINTS: Record<string, string> = {
   Beans: "bg-stone-200",
 };
 
+const SIZES = {
+  card: "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 480px) 50vw, 100vw",
+  large: "(min-width: 768px) 50vw, 100vw",
+  thumb: "96px",
+};
+
+// Shows the photo (image_url) when there is one, otherwise the emoji on a soft tinted square.
+// Put `group` on a parent element to get the slow zoom on hover.
 export default function ProductPicture({
   product,
   size = "card",
@@ -16,22 +25,37 @@ export default function ProductPicture({
 }) {
   const box =
     size === "thumb"
-      ? "h-16 w-16 rounded-xl text-3xl"
-      : "aspect-square w-full rounded-2xl " + (size === "large" ? "text-9xl" : "text-7xl");
-  if (product.image_url) {
+      ? "h-20 w-20 shrink-0 rounded-2xl text-4xl"
+      : `aspect-square w-full ${size === "large" ? "rounded-3xl text-9xl" : "rounded-2xl text-7xl"}`;
+  const url = product.image_url;
+
+  if (url) {
+    const local = url.startsWith("/");
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={product.image_url}
-        alt={product.name}
-        className={`${box} object-cover`}
-      />
+      <div className={`relative overflow-hidden bg-mist ${box}`}>
+        {local ? (
+          <Image
+            src={url}
+            alt={product.name}
+            fill
+            sizes={SIZES[size]}
+            loading={size === "large" ? "eager" : undefined}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        ) : (
+          // Remote photos from a database are not in next.config, so use a plain img.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={url}
+            alt={product.name}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        )}
+      </div>
     );
   }
   return (
-    <div
-      className={`${box} flex items-center justify-center ${TINTS[product.category] ?? "bg-amber-50"}`}
-    >
+    <div className={`flex items-center justify-center ${box} ${TINTS[product.category] ?? "bg-amber-50"}`}>
       <span role="img" aria-label={product.name}>
         {product.emoji}
       </span>

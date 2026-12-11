@@ -9,7 +9,7 @@ A small coffee-shop store ("Bean & Byte"), built from Google Stitch designs.
 
 ## Stack
 - Next.js (App Router, `src/`, alias `@/*`), TypeScript, Tailwind CSS v4 (Tailwind classes only, no CSS libraries).
-- Supabase via `@supabase/supabase-js`. No new dependencies without asking.
+- Supabase via `@supabase/supabase-js`. Animation: `gsap` (+ ScrollTrigger) is the one allowed animation library, used only in `src/lib/gsap.ts`, `HeroScene.tsx` and `RoasteryStory.tsx`. No other new dependencies without asking.
 - `cacheComponents` is ON: anything uncached (Supabase queries, `params`, `searchParams`) must be inside `<Suspense>`, and data components should call `await connection()` from `next/server` first so products are fresh on every request.
 
 ## Folder layout
@@ -22,5 +22,6 @@ A small coffee-shop store ("Bean & Byte"), built from Google Stitch designs.
 - Tables: `products(id, slug, name, description, price, category, emoji, image_url, created_at)` and `orders(id uuid, customer_name, email, phone, address, items jsonb, total, created_at)`. RLS: anyone can read products and insert orders, nothing else.
 - Routes: `/` hero + product grid, `/products/[slug]`, `/cart`, `/checkout`, `/thank-you?order=<id>`. Header on every page with logo and cart count.
 - Cart lives in the browser (localStorage key `bean-byte-cart`). No payments, no login, no admin, no stock.
-- Product picture: show `image_url` if set, otherwise the emoji large on a soft tinted square.
+- Product picture: show `image_url` if set (local photos in `public/images/<slug>.webp`, shown with `next/image`), otherwise the emoji large on a soft tinted square.
+- Look: warm cream and white surfaces, real coffee photos, one warm accent colour (burnt orange), rounded cards, soft shadows, a 3D/immersive feel. Scroll animation is welcome (scroll-driven hero, fade-up cards, hover tilt) but content must stay readable without it, and switch it all off under `prefers-reduced-motion`.
 - Orders: generate the id with `crypto.randomUUID()` on the client, send it in the insert, and call `.insert()` WITHOUT `.select()` (RLS gives no select on orders).

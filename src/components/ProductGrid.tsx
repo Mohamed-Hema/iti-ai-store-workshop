@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/Reveal";
 import type { Product } from "@/lib/products";
 
 export default function ProductGrid({ products }: { products: Product[] }) {
@@ -11,26 +12,29 @@ export default function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter by category" className="mb-6 flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter by category" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
         {categories.map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={c === category}
             onClick={() => setCategory(c)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${
+            className={`press min-h-11 shrink-0 rounded-full border px-5 text-sm font-bold ${
               c === category
-                ? "border-espresso bg-espresso text-cream"
-                : "border-line bg-paper hover:border-roast"
+                ? "border-accent bg-accent text-white shadow-soft"
+                : "border-line bg-white text-muted hover:bg-mist hover:text-ink"
             }`}
           >
             {c}
           </button>
         ))}
       </div>
-      <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {shown.map((p) => (
-          <ProductCard key={p.slug} product={p} />
+      {/* key={category} remounts the grid so the cards fade up again after each filter change */}
+      <ul key={category} className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {shown.map((p, i) => (
+          <Reveal as="li" key={p.slug} delay={(i % 4) * 90}>
+            <ProductCard product={p} />
+          </Reveal>
         ))}
       </ul>
     </div>

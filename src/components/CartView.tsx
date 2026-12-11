@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TrashIcon } from "@/components/Icons";
 import ProductPicture from "@/components/ProductPicture";
 import { MAX_QUANTITY, cartTotal, removeFromCart, setQuantity, useCart, useHydrated } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
@@ -10,49 +11,41 @@ export default function CartView() {
   const hydrated = useHydrated();
 
   if (!hydrated) {
-    return <p role="status" className="text-roast">Loading your cart…</p>;
+    return <p role="status" className="text-muted">Loading your cart…</p>;
   }
 
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl border border-line bg-paper p-8 text-center">
-        <p className="text-5xl" aria-hidden="true">
+      <div className="card animate-rise p-10 text-center">
+        <p className="animate-float text-6xl" aria-hidden="true">
           🫙
         </p>
-        <p className="mt-3 text-lg font-semibold">Your cart is empty.</p>
-        <Link
-          href="/"
-          className="mt-4 inline-block rounded-full bg-caramel px-6 py-2.5 font-bold text-white hover:bg-caramel-dark"
-        >
+        <p className="mt-4 text-xl font-semibold">Your cart is empty.</p>
+        <p className="mt-1 text-muted">Pick something tasty from the menu.</p>
+        <Link href="/" className="press btn btn-primary mt-6">
           Browse the menu
         </Link>
       </div>
     );
   }
 
-  const stepper =
-    "h-9 w-9 rounded-full border border-line bg-cream font-bold hover:border-roast disabled:opacity-40";
-
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {items.map((item) => (
-          <li
-            key={item.slug}
-            className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-paper p-3"
-          >
+          <li key={item.slug} className="card animate-rise flex flex-wrap items-center gap-4 p-3 pr-4">
             <ProductPicture product={{ ...item, category: "" }} size="thumb" />
             <div className="min-w-32 flex-1">
-              <Link href={`/products/${item.slug}`} className="font-display font-bold hover:underline">
+              <Link href={`/products/${item.slug}`} className="font-semibold tracking-tight hover:text-accent">
                 {item.name}
               </Link>
-              <p className="text-sm text-roast">{formatPrice(item.price)} each</p>
+              <p className="text-sm text-muted">{formatPrice(item.price)} each</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 aria-label={`Decrease quantity of ${item.name}`}
-                className={stepper}
+                className="press stepper"
                 disabled={item.quantity <= 1}
                 onClick={() => setQuantity(item.slug, item.quantity - 1)}
               >
@@ -64,31 +57,32 @@ export default function CartView() {
               <button
                 type="button"
                 aria-label={`Increase quantity of ${item.name}`}
-                className={stepper}
+                className="press stepper"
                 disabled={item.quantity >= MAX_QUANTITY}
                 onClick={() => setQuantity(item.slug, item.quantity + 1)}
               >
                 +
               </button>
             </div>
-            <p className="w-20 text-right font-bold">{formatPrice(item.price * item.quantity)}</p>
+            <p className="w-24 text-right font-semibold">{formatPrice(item.price * item.quantity)}</p>
             <button
               type="button"
               onClick={() => removeFromCart(item.slug)}
               aria-label={`Remove ${item.name} from cart`}
-              className="rounded-full px-3 py-1.5 text-sm font-semibold text-roast underline hover:text-espresso"
+              className="press inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted hover:text-accent"
             >
+              <TrashIcon className="h-4 w-4" />
               Remove
             </button>
           </li>
         ))}
       </ul>
-      <aside className="h-fit rounded-3xl border border-line bg-paper p-5">
-        <h2 className="font-display text-xl font-bold">Order total</h2>
-        <p className="mt-2 text-3xl font-bold text-caramel">{formatPrice(cartTotal(items))}</p>
+      <aside className="card h-fit p-6 lg:sticky lg:top-24">
+        <h2 className="text-xl font-semibold tracking-tight">Order total</h2>
+        <p className="mt-2 text-4xl font-semibold text-accent">{formatPrice(cartTotal(items))}</p>
         <Link
           href="/checkout"
-          className="mt-4 block rounded-full bg-caramel px-6 py-3 text-center text-lg font-bold text-white hover:bg-caramel-dark"
+          className="press btn btn-primary mt-5 w-full text-lg"
         >
           Checkout
         </Link>

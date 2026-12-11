@@ -10,7 +10,7 @@ import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 type Errors = Partial<Record<"name" | "email" | "phone" | "address", string>>;
 
 const inputClass =
-  "mt-1 w-full rounded-xl border border-line bg-white px-3 py-2.5 aria-[invalid=true]:border-red-600";
+  "mt-1.5 min-h-11 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 transition focus:border-accent aria-[invalid=true]:border-red-600";
 
 function Field({
   id,
@@ -27,9 +27,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="text-sm font-bold">
         {label}
-        {hint && <span className="font-normal text-roast"> ({hint})</span>}
+        {hint && <span className="font-normal text-muted"> ({hint})</span>}
       </label>
       {children}
       {error && (
@@ -100,27 +100,27 @@ export default function CheckoutForm() {
   }
 
   if (!hydrated) {
-    return <p role="status" className="text-roast">Loading your cart…</p>;
+    return <p role="status" className="text-muted">Loading your cart…</p>;
   }
 
   if (done) {
-    return <p role="status" className="text-lg font-semibold">Order placed. Taking you to the confirmation...</p>;
+    return <p role="status" className="text-lg font-bold">Order placed. Taking you to the confirmation...</p>;
   }
 
   const notice = !configured && (
-    <p role="status" className="mb-4 rounded-xl border border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900">
+    <p role="status" className="mb-4 rounded-xl border border-line bg-mist px-4 py-2.5 text-sm text-muted">
       Supabase is not connected, so orders cannot be placed yet. Add your keys to .env.local to enable checkout.
     </p>
   );
 
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl border border-line bg-paper p-8 text-center">
+      <div className="card p-10 text-center">
         {notice}
         <p className="text-lg font-semibold">Your cart is empty, so there is nothing to check out.</p>
         <Link
           href="/"
-          className="mt-4 inline-block rounded-full bg-caramel px-6 py-2.5 font-bold text-white hover:bg-caramel-dark"
+          className="press btn btn-primary mt-4"
         >
           Browse the menu
         </Link>
@@ -135,7 +135,7 @@ export default function CheckoutForm() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-3xl border border-line bg-paper p-5">
+      <form onSubmit={onSubmit} noValidate className="card animate-rise space-y-5 p-6">
         {notice}
         <Field id="name" label="Full name" error={errors.name}>
           <input id="name" name="name" type="text" autoComplete="name" required className={inputClass} {...aria("name")} />
@@ -157,13 +157,13 @@ export default function CheckoutForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-full bg-caramel px-6 py-3 text-lg font-bold text-white hover:bg-caramel-dark disabled:opacity-60"
+          className="press btn btn-primary w-full text-lg"
         >
           {submitting ? "Placing order..." : `Place order (${formatPrice(total)})`}
         </button>
       </form>
-      <aside className="h-fit rounded-3xl border border-line bg-paper p-5">
-        <h2 className="font-display text-xl font-bold">Order summary</h2>
+      <aside className="card h-fit p-6 lg:sticky lg:top-24">
+        <h2 className="text-xl font-semibold tracking-tight">Order summary</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {items.map((i) => (
             <li key={i.slug} className="flex justify-between gap-2">
@@ -176,7 +176,7 @@ export default function CheckoutForm() {
         </ul>
         <p className="mt-4 flex justify-between border-t border-line pt-3 text-lg font-bold">
           <span>Total</span>
-          <span className="text-caramel">{formatPrice(total)}</span>
+          <span className="text-accent">{formatPrice(total)}</span>
         </p>
       </aside>
     </div>

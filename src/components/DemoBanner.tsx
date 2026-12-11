@@ -2,8 +2,9 @@ export default function DemoBanner() {
   return (
     <p
       role="status"
-      className="mb-6 rounded-xl border border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900"
+      className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-mist px-3.5 py-1.5 text-xs font-medium text-muted"
     >
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
       Demo data: Supabase not connected
     </p>
   );
