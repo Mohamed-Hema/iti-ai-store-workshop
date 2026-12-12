@@ -18,6 +18,8 @@ Each step has two files:
 
 **Database first:** before step 3, set up Supabase with `docs/SUPABASE-SETUP.md` (create the project, run `supabase/schema.sql`, copy your two keys into `.env.local`). It also has the prompt that swaps our coffee products for **your** products.
 
+**Finished? Put it online:** follow `docs/DEPLOY.md` (Vercel, about 5 minutes).
+
 A PRD (Product Requirements Document) is a one-page plan. The agent follows it. Our example is `docs/PRD.md`. Your blank version is `docs/PRD.template.md`.
 
 ## Step 0 (optional): reference screenshots
