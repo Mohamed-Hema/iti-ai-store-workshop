@@ -42,3 +42,8 @@ Do not copy our coffee shop. Build **your own store** with the prompt kit in [`d
 5. Fix problems and review the result.
 
 Agents: Antigravity (Gemini) reads `GEMINI.md`, Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`. Same prompts work in all.
+
+## Workshop slides
+
+The slides from the workshop (PDF): [docs/slides/From-Screenshot-to-PRD-with-AI.pdf](docs/slides/From-Screenshot-to-PRD-with-AI.pdf)
+
